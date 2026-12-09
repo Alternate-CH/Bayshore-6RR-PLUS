@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALT CH SERVER - Bayshore 6RR+ Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070f;
+            --panel: rgba(13, 20, 38, 0.75);
+            --panel-border: rgba(56, 189, 248, 0.2);
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.6);
+            --accent: #ec4899;
+            --accent-cyan: #06b6d4;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 15px rgba(6, 182, 212, 0.6)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 30px rgba(236, 72, 153, 0.9)); }
+        }
+
+        @keyframes cyberGridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 15% 15%, rgba(236, 72, 153, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12) 0%, transparent 60%);
+            background-size: 50px 50px, 50px 50px, 100% 100%, 100% 100%, 100% 100%;
+        }
+
+        /* Top animated rainbow neon light beam */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff007f, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #007fff, #7f00ff, #ff007f);
+            background-size: 400% 400%;
+            animation: rainbowShift 6s linear infinite;
+            z-index: 999;
+            box-shadow: 0 0 16px rgba(255, 0, 127, 0.8), 0 0 32px rgba(0, 255, 255, 0.8);
+        }
+
+        .header {
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--panel-border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 14px rgba(6, 182, 212, 0.4);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+        }
+
+        .logo-text span {
+            color: #f43f5e;
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.6);
+        }
+
+        .user-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            text-transform: uppercase;
+        }
+
+        .admin-tag {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .badge-offline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-offline::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* --- LOGIN WRAPPER & TAB SWITCHER --- */
+        .login-wrapper {
+            max-width: 460px;
+            margin: 2.5rem auto;
+            position: relative;
+            border-radius: 20px;
+            padding: 3px; /* Exact width of the rainbow border edge */
+            background: linear-gradient(60deg, #f79533, #f37055, #ef4e7b, #a166ab, #5073b8, #1098ad, #07b39b, #6fba82, #f79533);
+            background-size: 300% 300%;
+            animation: rainbowShift 4s ease infinite;
+            box-shadow: 0 0 25px rgba(239, 78, 123, 0.4), 0 0 50px rgba(16, 152, 173, 0.3), 0 20px 45px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        /* Inner container that holds content inside the rainbow edges */
+        .login-inner {
+            background: #090e1b;
+            border-radius: 17px;
+            padding: 2.25rem;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-banner-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.25rem auto;
+            display: block;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.6), 0 0 45px rgba(236, 72, 153, 0.4);
+            animation: neonPulse 4s ease-in-out infinite;
+        }
+
+        .tab-switch {
+            display: flex;
+            background: #090e1a;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.65rem;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .tab-btn.active.admin-mode {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-control {
+            width: 100%;
+            background: #172033;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            color: #fff;
+            box-shadow: 0 4px 14px var(--primary-glow);
+            width: 100%;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .btn-success { background: #10b981; color: #fff; }
+        .btn-success:hover { background: #059669; }
+
+        .btn-danger { background: #ef4444; color: #fff; }
+        .btn-danger:hover { background: #dc2626; }
+
+        .btn-secondary { background: #334155; color: #f8fafc; }
+        .btn-secondary:hover { background: #475569; }
+
+        .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.8rem; }
+
+        /* --- DASHBOARD SECTION --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-card {
+            background: rgba(13, 20, 38, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .panel-card:hover {
+            border-color: rgba(236, 72, 153, 0.4);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .terminal-box {
+            background: #06090e;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.78rem;
+            color: #38bdf8;
+            max-height: 180px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+
+        /* --- SERVER PANELS (bigger, collapsible, freely resizable with a jelly settle) --- */
+        #adminControlsArea {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        #adminControlsArea .panel-wide { grid-column: 1 / -1; }
+
+        /* The two server panels sit in a wrapping row; each can have its own width */
+        .srv-area { display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: flex-start; }
+
+        .srv-card {
+            position: relative;
+            flex: 1 1 calc(50% - 0.875rem);
+            min-width: min(300px, 100%);
+            max-width: 100%;
+            margin-bottom: 0;
+            padding: 1.75rem 2rem;
+        }
+
+        .srv-card.srv-active {
+            border-color: rgba(6, 182, 212, 0.75);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 28px rgba(6, 182, 212, 0.3);
+        }
+
+        .srv-card .panel-header { margin-bottom: 1rem; }
+        .srv-card .panel-title { font-size: 1.25rem; }
+        .srv-card .controls-row .btn { padding-top: 0.95rem; padding-bottom: 0.95rem; font-size: 0.95rem; }
+
+        .srv-head-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
+        .srv-size-btns { display: flex; gap: 0.3rem; }
+
+        .srv-icon-btn {
+            min-width: 2rem;
+            height: 2rem;
+            padding: 0 0.55rem;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--text-muted);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .srv-icon-btn:hover { color: #fff; border-color: rgba(236, 72, 153, 0.6); }
+        .srv-icon-btn.active { color: #fff; background: rgba(6, 182, 212, 0.25); border-color: rgba(6, 182, 212, 0.8); }
+
+        .srv-collapse-btn { font-size: 1rem; line-height: 1; }
+        .srv-collapse-btn span { display: inline-block; transition: transform 0.35s ease; }
+        .srv-card.collapsed .srv-collapse-btn span { transform: rotate(-90deg); }
+
+        /* Collapse / expand animation: the body grows and shrinks smoothly */
+        .srv-body {
+            display: grid;
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        }
+
+        .srv-body-inner { overflow: hidden; min-height: 0; }
+        .srv-card.collapsed .srv-body { grid-template-rows: 0fr; opacity: 0; }
+        .srv-card.collapsed .panel-header { margin-bottom: 0; padding-bottom: 0; border-bottom-color: transparent; }
+
+        /* Log box: its height is set by the resize handles / S M L buttons */
+        .terminal-box.srv-terminal {
+            height: 340px;
+            min-height: 40px;
+            max-height: 90vh;
+            font-size: 0.85rem;
+            overflow: auto;
+        }
+
+        /* Resize handles: right edge, bottom edge and the corner */
+        .srv-grip { position: absolute; z-index: 5; touch-action: none; }
+        .srv-grip-right { top: 4rem; right: -7px; bottom: 30px; width: 14px; cursor: ew-resize; }
+        .srv-grip-bottom { left: 30px; right: 30px; bottom: -7px; height: 14px; cursor: ns-resize; }
+
+        .srv-grip-right::after, .srv-grip-bottom::after {
+            content: '';
+            position: absolute;
+            border-radius: 3px;
+            background: rgba(56, 189, 248, 0);
+            transition: background 0.2s ease;
+        }
+
+        .srv-grip-right::after { top: 0; bottom: 0; left: 5px; width: 4px; }
+        .srv-grip-bottom::after { left: 0; right: 0; top: 5px; height: 4px; }
+        .srv-grip:hover::after, .srv-card.srv-active .srv-grip::after { background: rgba(56, 189, 248, 0.55); }
+
+        .srv-grip-corner {
+            right: 3px;
+            bottom: 3px;
+            width: 28px;
+            height: 28px;
+            cursor: nwse-resize;
+            border-radius: 0 0 14px 0;
+            opacity: 0.55;
+            transition: opacity 0.2s ease;
+            background: linear-gradient(135deg,
+                transparent 0 52%, rgba(56, 189, 248, 0.9) 52% 60%,
+                transparent 60% 72%, rgba(56, 189, 248, 0.9) 72% 80%,
+                transparent 80%);
+        }
+
+        .srv-grip-corner:hover, .srv-card.srv-active .srv-grip-corner { opacity: 1; }
+        .srv-card.collapsed .srv-grip { display: none; }
+        body.srv-dragging { user-select: none; -webkit-user-select: none; }
+
+        @media (max-width: 768px) {
+            .srv-area { gap: 1rem; }
+            .srv-card { padding: 1.1rem; }
+            .terminal-box.srv-terminal { height: 260px; max-height: 70vh; font-size: 0.75rem; }
+        }
+
+        /* Bingo reset: full-width row right under the servers */
+        .bingo-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+        .bingo-row .form-group { flex: 1; min-width: 220px; margin-bottom: 0; }
+        .bingo-row .btn { margin-top: 0 !important; }
+
+        /* --- CARS LIST --- */
+        .cars-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .car-item {
+            background: rgba(18, 28, 51, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 12px;
+            padding: 1.35rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .car-item:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+            border-left: 4px solid #ec4899;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(236, 72, 153, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .car-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .car-name-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: #38bdf8;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        .tune-bar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tune-stat {
+            background: rgba(8, 12, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.85rem;
+            border-radius: 10px;
+        }
+
+        .tune-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .user-list-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .user-list-table th, .user-list-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .user-list-table th {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .user-filter-btn.active {
+            background: var(--primary) !important;
+            color: #fff !important;
+            border-color: var(--primary) !important;
+        }
+
+        .ip-link {
+            font-family: monospace;
+            color: #38bdf8;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .ip-link:hover {
+            color: #7dd3fc;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 9999;
+        }
+
+        .toast-success { border-color: var(--success); color: var(--success); }
+        .toast-error { border-color: var(--danger); color: var(--danger); }
+
+        /* Car customization panel: screenshot-inspired cards with responsive layout */
+        .car-basic-fields {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.25rem;
+        }
+        .customization-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            margin: 1rem 0 .8rem;
+        }
+        .customization-section-heading h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: .88rem;
+            letter-spacing: .08em;
+            margin: 0 0 .25rem;
+        }
+        .customization-section-heading p {
+            color: var(--text-muted);
+            font-size: .78rem;
+            margin: 0;
+        }
+        .customization-count {
+            white-space: nowrap;
+            border: 1px solid var(--panel-border);
+            border-radius: 999px;
+            padding: .35rem .6rem;
+            color: var(--text-muted);
+            font-size: .68rem;
+            font-weight: 700;
+        }
+        .customization-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .7rem;
+        }
+        .customization-card {
+            min-width: 0;
+            padding: .7rem;
+            background: rgba(15, 23, 42, .88);
+            border: 1px solid rgba(148, 163, 184, .12);
+            border-radius: 10px;
+            box-shadow: 0 5px 14px rgba(0,0,0,.12);
+        }
+        .customization-card label {
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+            min-height: 1.25rem;
+            margin-bottom: .45rem;
+            font-size: .74rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .customization-label-icon { flex: 0 0 auto; }
+        .customization-id-range {
+            margin-left: auto;
+            color: #94a3b8;
+            font-size: .62rem;
+            font-weight: 500;
+        }
+        .customization-card input {
+            width: 100%;
+            min-width: 0;
+            min-height: 38px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: .5rem .6rem;
+            background: #080f1c;
+            color: #f8fafc;
+            font: inherit;
+            font-size: .82rem;
+            outline: none;
+        }
+        .customization-card input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59,130,246,.18);
+        }
+        .customization-card-footer {
+            margin: .55rem -.1rem -.1rem;
+            padding: .42rem .35rem;
+            border-radius: 5px;
+            color: white;
+            text-align: center;
+            font-size: .72rem;
+            font-weight: 700;
+        }
+        .save-car-button:disabled { opacity: .65; cursor: wait; }
+        @media (max-width: 900px) {
+            .car-basic-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .customization-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 540px) {
+            .car-item { padding: .85rem !important; }
+            .car-header { align-items: flex-start; gap: .6rem; flex-wrap: wrap; }
+            .car-header > div { min-width: 0; flex: 1 1 100%; }
+            .save-car-button { width: 100%; min-height: 42px; }
+            .car-basic-fields { grid-template-columns: minmax(0, 1fr); }
+            .customization-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+            .customization-card { padding: .55rem; }
+            .customization-card label { font-size: .69rem; }
+            .customization-card-footer { font-size: .67rem; }
+            .customization-section-heading { align-items: flex-start; }
+        }
+
+        /* Read-only text shown instead of an input (car name / title for players) */
+        .readonly-text {
+            width: 100%;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: rgba(23, 32, 51, 0.5);
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            overflow-wrap: anywhere;
+            user-select: text;
+        }
+
+        /* Phone / vertical screen layout */
+        @media (max-width: 768px), (orientation: portrait) and (max-width: 1024px) {
+            .header { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.6rem; }
+            .logo-img { width: 38px; height: 38px; }
+            .logo-text { font-size: 1rem; }
+            #navStatus { flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem !important; }
+            .main-container { padding: 1rem; }
+            .login-wrapper { margin: 1rem auto; }
+            .login-inner { padding: 1.5rem 1.1rem; }
+            .login-banner-img { width: 90px; height: 90px; }
+            .dashboard-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+            #adminControlsArea { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+            .panel-card { padding: 1rem; }
+            .panel-header { flex-wrap: wrap; gap: 0.6rem; }
+            .controls-row { flex-direction: column; }
+            .controls-row .btn { width: 100%; }
+            .terminal-box { max-height: 220px; font-size: 0.72rem; }
+            .user-list-table th, .user-list-table td { padding: 0.6rem 0.5rem; }
+            #adminCardSearchBox > div { grid-template-columns: minmax(0, 1fr) !important; }
+            .customization-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .input-control, .customization-card input { font-size: 16px; } /* stops phone browsers zooming in on focus */
+            .toast { left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-group">
+            <img src="/logo.png" alt="ALT CH 6RR+" class="logo-img">
+            <div class="logo-text">ALT CH <span>6RR+</span></div>
+        </div>
+        <div id="navStatus" style="display: flex; align-items: center; gap: 0.75rem;">
+            <span id="roleBadge" class="user-tag" style="display: none;">User</span>
+            <span id="onlineCountBadge" style="display:none; align-items:center; gap:0.35rem; background:rgba(0,255,180,0.08); border:1px solid rgba(0,255,180,0.3); border-radius:20px; padding:0.2rem 0.75rem; font-size:0.8rem; color:#00ffb4; font-family:'Orbitron',sans-serif;">
+                <span style="display:inline-block;width:8px;height:8px;background:#00ffb4;border-radius:50%;animation:pulse 1.5s infinite;"></span>
+                <span id="onlineCountText">0 online</span>
+            </span>
+            <span id="serverBadge" class="badge-offline">Checking server...</span>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm" style="display: none;" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <!-- 1. LOGIN SECTION WITH USER / ADMIN SWITCHER -->
+        <div id="loginSection" class="login-wrapper">
+            <div class="login-inner">
+                <img src="/logo.png" alt="WMMT 6RR+ ALT CH" class="login-banner-img">
+
+                <div class="tab-switch">
+                    <button type="button" id="tabUser" class="tab-btn active" onclick="switchLoginMode('user')">PLAYER LOGIN</button>
+                    <button type="button" id="tabAdmin" class="tab-btn" onclick="switchLoginMode('admin')">ADMIN ACCESS</button>
+                </div>
+
+                <h2 id="loginHeading" class="login-title" style="font-family: 'Orbitron', sans-serif; font-size: 1.3rem; margin-bottom: 0.35rem;">PLAYER PORTAL</h2>
+                <p id="loginSubtext" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.75rem;">Enter your Banapassport Chip ID & Access Code</p>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Chip ID (Card ID)</label>
+                        <input type="text" id="inputChipId" class="input-control" placeholder="A1B2C3..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Access Code</label>
+                        <input type="text" id="inputAccessCode" class="input-control" placeholder="12345..." required>
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary">LOGIN TO MY GARAGE</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. DASHBOARD SECTION -->
+        <div id="dashboardSection" style="display: none;">
+
+            <!-- Admin-Only Server Controls & IP Config -->
+            <div id="adminControlsArea" class="dashboard-grid" style="display: none;">
+                
+                <div class="srv-area" style="grid-column: 1 / -1;">
+                    <!-- Server Power Panel: WMMT 6RR / 6RR+ -->
+                    <div id="srvCard-6rr" class="panel-card srv-card" data-srv="6rr">
+                        <div class="panel-header">
+                            <div class="panel-title">6RR &amp; 6RR+ SERVER</div>
+                            <div class="srv-head-right">
+                                <span id="srvStateBadge-6rr" class="badge-offline">OFFLINE</span>
+                                <div class="srv-size-btns" role="group" aria-label="Log size">
+                                    <button type="button" class="srv-icon-btn" data-size="small" title="Small log">S</button>
+                                    <button type="button" class="srv-icon-btn" data-size="medium" title="Medium log">M</button>
+                                    <button type="button" class="srv-icon-btn" data-size="large" title="Large log">L</button>
+                                </div>
+                                <button type="button" class="srv-icon-btn srv-collapse-btn" title="Collapse / expand" aria-expanded="true"><span>&#9662;</span></button>
+                            </div>
+                        </div>
+                        <div class="srv-body">
+                            <div class="srv-body-inner">
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                    Start or terminate the WMMT 6RR / 6RR+ game server on ports <span id="srvPorts-6rr">...</span>.
+                                </p>
+                                <div class="controls-row">
+                                    <button id="btnStartServer-6rr" class="btn btn-success" style="flex: 1;" onclick="startServer('6rr')">
+                                        START SERVER
+                                    </button>
+                                    <button id="btnStopServer-6rr" class="btn btn-danger" style="flex: 1;" onclick="stopServer('6rr')">
+                                        STOP SERVER
+                                    </button>
+                                </div>
+
+                                <div style="margin-top: 1.25rem;">
+                                    <label class="form-label">LIVE SERVER LOGS <span style="opacity: 0.6; font-weight: 400;">(grab an edge or the corner to resize; double-click the corner to reset)</span></label>
+                                    <div id="terminalLog-6rr" class="terminal-box srv-terminal">Waiting for logs...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="srv-grip srv-grip-right" data-grip="x" title="Drag to resize"></div>
+                        <div class="srv-grip srv-grip-bottom" data-grip="y" title="Drag to resize"></div>
+                        <div class="srv-grip srv-grip-corner" data-grip="xy" title="Drag to resize, double-click to reset"></div>
+                    </div>
+
+                    <!-- Server Power Panel: WMMT 5DX+ -->
+                    <div id="srvCard-5dxp" class="panel-card srv-card" data-srv="5dxp">
+                        <div class="panel-header">
+                            <div class="panel-title">5DX+ SERVER</div>
+                            <div class="srv-head-right">
+                                <span id="srvStateBadge-5dxp" class="badge-offline">OFFLINE</span>
+                                <div class="srv-size-btns" role="group" aria-label="Log size">
+                                    <button type="button" class="srv-icon-btn" data-size="small" title="Small log">S</button>
+                                    <button type="button" class="srv-icon-btn" data-size="medium" title="Medium log">M</button>
+                                    <button type="button" class="srv-icon-btn" data-size="large" title="Large log">L</button>
+                                </div>
+                                <button type="button" class="srv-icon-btn srv-collapse-btn" title="Collapse / expand" aria-expanded="true"><span>&#9662;</span></button>
+                            </div>
+                        </div>
+                        <div class="srv-body">
+                            <div class="srv-body-inner">
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                    Start or terminate the WMMT 5DX+ game server on ports <span id="srvPorts-5dxp">...</span>.
+                                </p>
+                                <div class="controls-row">
+                                    <button id="btnStartServer-5dxp" class="btn btn-success" style="flex: 1;" onclick="startServer('5dxp')">
+                                        START SERVER
+                                    </button>
+                                    <button id="btnStopServer-5dxp" class="btn btn-danger" style="flex: 1;" onclick="stopServer('5dxp')">
+                                        STOP SERVER
+                                    </button>
+                                </div>
+
+                                <div style="margin-top: 1.25rem;">
+                                    <label class="form-label">LIVE SERVER LOGS <span style="opacity: 0.6; font-weight: 400;">(grab an edge or the corner to resize; double-click the corner to reset)</span></label>
+                                    <div id="terminalLog-5dxp" class="terminal-box srv-terminal">Waiting for logs...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="srv-grip srv-grip-right" data-grip="x" title="Drag to resize"></div>
+                        <div class="srv-grip srv-grip-bottom" data-grip="y" title="Drag to resize"></div>
+                        <div class="srv-grip srv-grip-corner" data-grip="xy" title="Drag to resize, double-click to reset"></div>
+                    </div>
+
+                </div>
+
+                <!-- Bingo Reset Panel: full width, right under the servers -->
+                <div class="panel-card panel-wide">
+                    <div class="panel-header">
+                        <div class="panel-title">BINGO RESET</div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        Bingo progress clears every day at 07:00 Jakarta time. If the server is offline then, it catches up when the server starts. Use this control for a manual reset; leave the car ID empty to reset every car.
+                    </p>
+                    <div class="bingo-row">
+                        <div class="form-group">
+                            <label class="form-label" for="inputBingoCarId">Car ID (optional)</label>
+                            <input type="number" id="inputBingoCarId" class="input-control" min="1" placeholder="Empty = all cars">
+                        </div>
+                        <button type="button" class="btn btn-danger" onclick="resetBingoDay()">RESET BINGO DAY</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Registered Cards Directory (Admin Only) -->
+            <div id="adminUsersPanel" class="panel-card" style="display: none;">
+                <div class="panel-header">
+                    <div class="panel-title">REGISTERED CARDS & BAN MANAGEMENT</div>
+                    <button class="btn btn-secondary btn-sm" onclick="loadAllUsers()">REFRESH CARDS</button>
+                </div>
+
+                <!-- Search, Filters, and Suspected Alt Counter -->
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; background: rgba(0,0,0,0.2); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                    <div style="flex: 1; min-width: 260px;">
+                        <input type="text" id="userSearchInput" class="input-control" placeholder="Search Card ID, Access Code, IP, or Car name..." oninput="filterUsersTable()" style="margin: 0; padding: 0.5rem 0.75rem; font-size: 0.85rem;" />
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="userFilterButtons">
+                        <button type="button" class="btn btn-secondary btn-sm user-filter-btn active" data-filter="all" onclick="setUserFilter('all')">All (<span id="countAll">0</span>)</button>
+                        <button type="button" class="btn btn-secondary btn-sm user-filter-btn" data-filter="active" onclick="setUserFilter('active')">Active (<span id="countActive">0</span>)</button>
+                        <button type="button" class="btn btn-secondary btn-sm user-filter-btn" data-filter="banned" onclick="setUserFilter('banned')">Banned (<span id="countBanned">0</span>)</button>
+                        <button type="button" class="btn btn-sm user-filter-btn" data-filter="alts" id="btnFilterAlts" onclick="setUserFilter('alts')" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); font-weight: 700;">⚠️ Suspected Alts (<span id="countAlts">0</span>)</button>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="user-list-table">
+                        <thead>
+                            <tr>
+                                <th>Card ID / Chip ID</th>
+                                <th>Access Code</th>
+                                <th>IP Address</th>
+                                <th>Cars Owned</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="6" style="color: var(--text-muted);">Loading cards...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cars Panel (Accessible to User for own cars, and Admin for any card) -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title" id="carsPanelTitle">MY GARAGE & CUSTOMIZATION</div>
+                    <button class="btn btn-secondary btn-sm" onclick="refreshCurrentView()">REFRESH CARS</button>
+                </div>
+
+                <!-- Admin Card Lookup Form (Admin only) -->
+                <div id="adminCardSearchBox" style="display: none; margin-bottom: 1.5rem; background: rgba(0,0,0,0.25); padding: 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <label class="form-label" style="margin-bottom: 0.75rem;">INSPECT & MODIFY ANY CARD</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 110px; gap: 0.75rem;">
+                        <div>
+                            <input type="text" id="targetChipId" class="input-control" placeholder="Chip ID: A1B2C3...">
+                        </div>
+                        <div>
+                            <input type="text" id="targetAccessCode" class="input-control" placeholder="Access Code: 12345...">
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" style="width: 100%; height: 42px;" onclick="lookupCardByAdmin()">SEARCH</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cardInfoBar" style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 1rem;">
+                    Loading cars...
+                </div>
+                <div id="carsList" class="cars-container">
+                    <!-- Cars rendered here -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BGM AUDIO CONTROLLER AT THE VERY END -->
+        <div class="panel-card" style="margin-top: 2rem; border-color: rgba(236, 72, 153, 0.3); background: rgba(15, 23, 42, 0.85);">
+            <div class="panel-header">
+                <div class="panel-title" style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="font-size: 1.25rem;">🎵</span>
+                    <span>WMMT BGM SOUNDTRACK</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button id="bgmToggleBtn" class="btn btn-primary btn-sm" onclick="toggleBgmPlay()" style="width: auto;">
+                        ▶ PLAY BGM
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="switchBgmTrack()">
+                        ⏭ SWITCH TRACK
+                    </button>
+                </div>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981;" id="bgmPulseDot"></div>
+                    <div>
+                        <div id="bgmTrackLabel" style="font-weight: 700; font-size: 0.95rem; color: #f8fafc; font-family: 'Orbitron', sans-serif;">
+                            Track 1: Happy Moment (Wangan Midnight Maximum Tune 6RR No vocal)
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">
+                            Partially official Soundtrack 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VOLUME SLIDER CONTROLLER -->
+                <div style="display: flex; align-items: center; gap: 1rem; min-width: 260px; flex: 1; max-width: 400px;">
+                    <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">VOLUME</span>
+                    <input type="range" id="bgmVolumeSlider" min="0" max="100" value="40" oninput="updateBgmVolume(this.value)" style="flex: 1; accent-color: #ec4899; cursor: pointer;">
+                    <span id="bgmVolumeLabel" style="font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: #38bdf8; min-width: 45px;">40%</span>
+                </div>
+            </div>
+            
+            <audio id="bgmAudio" loop src="/bgm1.mp3" preload="auto"></audio>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let currentMode = 'user';
+        let currentUser = null;
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast ' + (isError ? 'toast-error' : 'toast-success');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        }
+
+        function switchLoginMode(mode) {
+            currentMode = mode;
+            const tabUser = document.getElementById('tabUser');
+            const tabAdmin = document.getElementById('tabAdmin');
+            const heading = document.getElementById('loginHeading');
+            const subtext = document.getElementById('loginSubtext');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+
+            if (mode === 'admin') {
+                tabUser.className = 'tab-btn';
+                tabAdmin.className = 'tab-btn active admin-mode';
+                heading.textContent = 'ADMIN CONTROL PANEL';
+                subtext.textContent = 'Enter specific Admin Chip ID & Access Code';
+                submitBtn.className = 'btn btn-primary btn-admin';
+                submitBtn.textContent = 'LOGIN AS ADMIN';
+            } else {
+                tabAdmin.className = 'tab-btn';
+                tabUser.className = 'tab-btn active';
+                heading.textContent = 'PLAYER PORTAL';
+                subtext.textContent = 'Enter your Banapassport Chip ID & Access Code';
+                submitBtn.className = 'btn btn-primary';
+                submitBtn.textContent = 'LOGIN TO MY GARAGE';
+            }
+        }
+
+        async function checkAuth() {
+            try {
+                const res = await fetch('/api/me');
+                const data = await res.json();
+                if (data.authenticated) {
+                    showDashboard(data.user);
+                } else {
+                    showLogin();
+                }
+            } catch (e) {
+                showLogin();
+            }
+        }
+
+        function showLogin() {
+            currentUser = null;
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('roleBadge').style.display = 'none';
+            document.getElementById('onlineCountBadge').style.display = 'none';
+        }
+
+        function showDashboard(user) {
+            currentUser = user;
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'block';
+
+            const roleBadge = document.getElementById('roleBadge');
+            roleBadge.style.display = 'inline-block';
+
+            if (user.role === 'admin') {
+                roleBadge.className = 'user-tag admin-tag';
+                roleBadge.textContent = 'ADMINISTRATOR';
+                document.getElementById('adminControlsArea').style.display = 'grid';
+                document.getElementById('adminUsersPanel').style.display = 'block';
+                document.getElementById('adminCardSearchBox').style.display = 'block';
+                document.getElementById('carsPanelTitle').textContent = 'CARD CARS & CUSTOMIZATION';
+                loadAllUsers();
+                // Pre-fill search box with admin's own card
+                document.getElementById('targetChipId').value = user.chipId;
+                document.getElementById('targetAccessCode').value = user.accessCode;
+                lookupCardByAdmin();
+            } else {
+                roleBadge.className = 'user-tag';
+                roleBadge.textContent = 'PLAYER';
+                document.getElementById('adminControlsArea').style.display = 'none';
+                document.getElementById('adminUsersPanel').style.display = 'none';
+                document.getElementById('adminCardSearchBox').style.display = 'none';
+                document.getElementById('carsPanelTitle').textContent = 'MY GARAGE & CUSTOMIZATION';
+                loadUserOwnCars();
+            }
+
+            refreshServerStatus();
+            refreshOnlineCount();
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const chipId = document.getElementById('inputChipId').value.trim();
+            const accessCode = document.getElementById('inputAccessCode').value.trim();
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chipId, accessCode, mode: currentMode })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`Logged in as ${data.user.role === 'admin' ? 'Administrator' : 'Player'}!`);
+                    showDashboard(data.user);
+                } else {
+                    showToast(data.error || 'Login failed', true);
+                }
+            } catch (err) {
+                showToast('Failed to connect to server', true);
+            }
+        }
+
+        async function logout() {
+            await fetch('/api/logout', { method: 'POST' });
+            showToast('Logged out');
+            showLogin();
+        }
+
+        async function refreshServerStatus(includeLogs = true) {
+            try {
+                const res = await fetch('/api/servers/status' + (includeLogs ? '' : '?logs=0'));
+                const data = await res.json();
+                const badge = document.getElementById('serverBadge');
+                const summary = [];
+                let anyRunning = false;
+
+                for (const srv of data.servers) {
+                    anyRunning = anyRunning || srv.running;
+                    summary.push(`${srv.short} ${srv.running ? 'LIVE' : 'OFF'}`);
+
+                    const srvBadge = document.getElementById('srvStateBadge-' + srv.id);
+                    const ports = document.getElementById('srvPorts-' + srv.id);
+                    const logs = document.getElementById('terminalLog-' + srv.id);
+
+                    if (srvBadge) {
+                        srvBadge.className = srv.running ? 'badge-live' : 'badge-offline';
+                        srvBadge.textContent = srv.running ? 'RUNNING' : (srv.restarting ? 'RESTARTING' : 'OFFLINE');
+                    }
+
+                    if (ports && srv.ports) {
+                        ports.textContent = srv.ports;
+                    }
+
+                    if (includeLogs && logs && srv.logs && srv.logs.length > 0) {
+                        // Leave the log alone while text inside it is selected, so copying is not interrupted
+                        const selection = window.getSelection();
+                        const selecting = selection && !selection.isCollapsed && logs.contains(selection.anchorNode);
+
+                        if (!selecting) {
+                            const previousScroll = logs.scrollTop;
+                            const atBottom = logs.scrollTop + logs.clientHeight >= logs.scrollHeight - 30;
+                            logs.textContent = srv.logs.join('\n');
+                            logs.scrollTop = atBottom ? logs.scrollHeight : previousScroll;
+                        }
+                    }
+                }
+
+                badge.className = anyRunning ? 'badge-live' : 'badge-offline';
+                badge.textContent = summary.join(' | ');
+            } catch (e) {}
+        }
+
+        async function startServer(id) {
+            showToast('Starting game server...');
+            const res = await fetch(`/api/servers/${id}/start`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToast(data.message);
+                refreshServerStatus();
+            } else {
+                showToast(data.error || 'Start failed', true);
+                refreshServerStatus();
+            }
+        }
+
+        async function stopServer(id) {
+            showToast('Stopping game server...');
+            const res = await fetch(`/api/servers/${id}/stop`, { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToast(data.message);
+                refreshServerStatus();
+            } else {
+                showToast(data.error || 'Stop failed', true);
+            }
+        }
+
+        // --- Server panels: collapse, S/M/L and free resizing with a jelly settle (remembered in this browser) ---
+        const SERVER_LOG_SIZES = { small: 180, medium: 340, large: 620 };
+        const SRV_MIN_W = 300;               // narrowest a panel stays after settling
+        const SRV_MIN_LOG = 80;              // shortest log box after settling
+        const SRV_JELLY = { k: 170, c: 8 };  // under-damped spring: overshoots and wobbles after you let go
+        const SRV_SOFT = { k: 230, c: 22 };  // gentle spring for the S / M / L buttons
+
+        const srvSprings = new WeakMap();
+
+        function loadServerPanelState(id) {
+            try { return JSON.parse(localStorage.getItem('bayshore.srv.' + id)) || {}; } catch (e) { return {}; }
+        }
+
+        function saveServerPanelState(id, patch) {
+            try {
+                localStorage.setItem('bayshore.srv.' + id, JSON.stringify(Object.assign(loadServerPanelState(id), patch)));
+            } catch (e) {}
+        }
+
+        function srvClamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+
+        function srvReducedMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function srvLogs(card) { return card.querySelector('.srv-terminal'); }
+        function srvMaxWidth(card) { return card.parentElement.clientWidth; }
+        function srvMaxLog() { return Math.round(window.innerHeight * 0.9); }
+
+        function srvCurrentWidth(card) { return card.getBoundingClientRect().width; }
+        function srvCurrentLog(card) { return srvLogs(card).getBoundingClientRect().height; }
+
+        function markActiveSize(card, height) {
+            card.querySelectorAll('[data-size]').forEach((btn) => {
+                btn.classList.toggle('active', Math.abs(SERVER_LOG_SIZES[btn.dataset.size] - height) < 2);
+            });
+        }
+
+        // Put a size on the panel right now (a width of null means "normal width")
+        function srvApplySize(card, width, logHeight) {
+            if (width === null) {
+                card.style.flex = '';
+                card.style.width = '';
+            } else if (width !== undefined) {
+                // While the page is hidden the container has no width yet: skip the upper limit (CSS max-width: 100% still applies)
+                const maxWidth = srvMaxWidth(card);
+                card.style.flex = '0 0 auto';
+                card.style.width = (maxWidth > 0 ? srvClamp(width, 220, maxWidth) : Math.max(width, 220)) + 'px';
+            }
+
+            if (logHeight !== undefined) {
+                srvLogs(card).style.height = srvClamp(logHeight, 30, srvMaxLog()) + 'px';
+            }
+        }
+
+        function srvStopSpring(card) {
+            const running = srvSprings.get(card);
+            if (running) {
+                cancelAnimationFrame(running.raf);
+                srvSprings.delete(card);
+            }
+        }
+
+        // Spring the panel to a target size. 'to' and 'velocity' hold w and/or h (px, px per second).
+        // A target width of null springs to the normal width and then clears the saved width.
+        function srvSpring(card, to, velocity, preset) {
+            srvStopSpring(card);
+            velocity = velocity || {};
+            preset = preset || SRV_JELLY;
+            const id = card.dataset.srv;
+            const resetWidth = to.w === null;
+            const axes = [];
+
+            if (to.w !== undefined) {
+                const targetW = resetWidth ? Math.round((srvMaxWidth(card) - (parseFloat(getComputedStyle(card.parentElement).columnGap) || 0)) / 2) : to.w;
+                axes.push({ key: 'w', x: srvCurrentWidth(card), v: velocity.w || 0, target: srvClamp(targetW, SRV_MIN_W, srvMaxWidth(card)) });
+            }
+            if (to.h !== undefined) {
+                axes.push({ key: 'h', x: srvCurrentLog(card), v: velocity.h || 0, target: srvClamp(to.h, SRV_MIN_LOG, srvMaxLog()) });
+            }
+
+            const finish = () => {
+                srvSprings.delete(card);
+                const patch = {};
+                for (const axis of axes) {
+                    if (axis.key === 'w') {
+                        if (resetWidth) { srvApplySize(card, null); patch.width = null; }
+                        else { srvApplySize(card, axis.target); patch.width = Math.round(axis.target); }
+                    } else {
+                        srvApplySize(card, undefined, axis.target);
+                        patch.height = Math.round(axis.target);
+                        markActiveSize(card, axis.target);
+                    }
+                }
+                saveServerPanelState(id, patch);
+                card.classList.remove('srv-active');
+            };
+
+            if (srvReducedMotion()) { finish(); return; }
+
+            const state = { raf: 0 };
+            srvSprings.set(card, state);
+            let last = performance.now();
+
+            const step = (now) => {
+                let dt = Math.min((now - last) / 1000, 0.05);
+                last = now;
+                const substeps = Math.max(1, Math.ceil(dt / 0.004));
+                const h = dt / substeps;
+
+                for (let i = 0; i < substeps; i++) {
+                    for (const axis of axes) {
+                        axis.v += (-preset.k * (axis.x - axis.target) - preset.c * axis.v) * h;
+                        axis.x += axis.v * h;
+                    }
+                }
+
+                let settled = true;
+                for (const axis of axes) {
+                    if (Math.abs(axis.x - axis.target) > 0.4 || Math.abs(axis.v) > 4) settled = false;
+                    if (axis.key === 'w') srvApplySize(card, axis.x);
+                    else srvApplySize(card, undefined, axis.x);
+                }
+
+                if (settled) { finish(); return; }
+                state.raf = requestAnimationFrame(step);
+            };
+
+            state.raf = requestAnimationFrame(step);
+        }
+
+        // Grab an edge / the corner: the panel follows the pointer, and wobbles like jelly when you let go
+        function srvAttachGrip(card, grip) {
+            const axisMode = grip.dataset.grip;   // 'x', 'y' or 'xy'
+            const wantsX = axisMode.indexOf('x') !== -1;
+            const wantsY = axisMode.indexOf('y') !== -1;
+
+            grip.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'mouse' && event.button !== 0) return;
+                event.preventDefault();
+                srvStopSpring(card);
+
+                const start = { x: event.clientX, y: event.clientY, w: srvCurrentWidth(card), h: srvCurrentLog(card) };
+                const samples = [{ t: performance.now(), x: event.clientX, y: event.clientY }];
+                let dragged = false;
+
+                grip.setPointerCapture(event.pointerId);
+                document.body.classList.add('srv-dragging');
+                card.classList.add('srv-active');
+
+                const onMove = (e) => {
+                    dragged = true;
+                    const width = wantsX ? srvClamp(start.w + (e.clientX - start.x), 220, srvMaxWidth(card)) : undefined;
+                    const height = wantsY ? srvClamp(start.h + (e.clientY - start.y), 30, srvMaxLog()) : undefined;
+                    srvApplySize(card, width, height);
+
+                    samples.push({ t: performance.now(), x: e.clientX, y: e.clientY });
+                    while (samples.length > 2 && samples[0].t < samples[samples.length - 1].t - 120) samples.shift();
+                };
+
+                const onEnd = (e) => {
+                    grip.removeEventListener('pointermove', onMove);
+                    grip.removeEventListener('pointerup', onEnd);
+                    grip.removeEventListener('pointercancel', onEnd);
+                    try { grip.releasePointerCapture(e.pointerId); } catch (err) {}
+                    document.body.classList.remove('srv-dragging');
+
+                    if (!dragged) { card.classList.remove('srv-active'); return; }
+
+                    // Speed of the pointer at the moment of release
+                    const first = samples[0];
+                    const lastSample = samples[samples.length - 1];
+                    const seconds = Math.max((lastSample.t - first.t) / 1000, 0.016);
+                    const vx = (lastSample.x - first.x) / seconds;
+                    const vy = (lastSample.y - first.y) / seconds;
+
+                    // Always give a little kick in the drag direction, so a slow release still wobbles
+                    const kick = (speed, travelled) => {
+                        const direction = Math.abs(speed) > 40 ? Math.sign(speed) : (travelled >= 0 ? 1 : -1);
+                        return direction * srvClamp(Math.abs(speed), 480, 1500);
+                    };
+
+                    const to = {};
+                    const velocity = {};
+                    if (wantsX) { to.w = srvCurrentWidth(card); velocity.w = kick(vx, e.clientX - start.x); }
+                    if (wantsY) { to.h = srvCurrentLog(card); velocity.h = kick(vy, e.clientY - start.y); }
+                    srvSpring(card, to, velocity, SRV_JELLY);
+                };
+
+                grip.addEventListener('pointermove', onMove);
+                grip.addEventListener('pointerup', onEnd);
+                grip.addEventListener('pointercancel', onEnd);
+            });
+
+            // Double-click the corner: spring back to the normal size
+            if (axisMode === 'xy') {
+                grip.addEventListener('dblclick', () => {
+                    card.classList.add('srv-active');
+                    srvSpring(card, { w: null, h: SERVER_LOG_SIZES.medium }, { w: 0, h: 0 }, SRV_JELLY);
+                });
+            }
+        }
+
+        function initServerPanels() {
+            document.querySelectorAll('.srv-card').forEach((card) => {
+                const id = card.dataset.srv;
+                const state = loadServerPanelState(id);
+                const collapseBtn = card.querySelector('.srv-collapse-btn');
+
+                // Restore the saved state without animation
+                if (state.width) srvApplySize(card, state.width);
+                if (state.height) srvApplySize(card, undefined, state.height);
+                markActiveSize(card, state.height || SERVER_LOG_SIZES.medium);
+
+                if (state.collapsed) {
+                    card.classList.add('collapsed');
+                    collapseBtn.setAttribute('aria-expanded', 'false');
+                }
+
+                collapseBtn.addEventListener('click', () => {
+                    const collapsed = card.classList.toggle('collapsed');
+                    collapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                    saveServerPanelState(id, { collapsed: collapsed });
+                });
+
+                card.querySelectorAll('[data-size]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (card.classList.contains('collapsed')) {
+                            card.classList.remove('collapsed');
+                            collapseBtn.setAttribute('aria-expanded', 'true');
+                            saveServerPanelState(id, { collapsed: false });
+                        }
+                        srvSpring(card, { h: SERVER_LOG_SIZES[btn.dataset.size] }, { h: 0 }, SRV_SOFT);
+                    });
+                });
+
+                card.querySelectorAll('.srv-grip').forEach((grip) => srvAttachGrip(card, grip));
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initServerPanels);
+        } else {
+            initServerPanels();
+        }
+
+        // Admin (testing): clear bingo progress and the bingo day for one car or all cars
+        async function resetBingoDay() {
+            const carId = document.getElementById('inputBingoCarId').value.trim();
+            const target = carId ? `car #${carId}` : 'ALL cars';
+
+            if (!confirm(`Reset the bingo day and clear bingo progress for ${target}?`)) return;
+
+            try {
+                const res = await fetch('/api/admin/bingo/reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(carId ? { carId } : {})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`Bingo reset for ${data.count} car(s).`);
+                } else {
+                    showToast(data.error || 'Bingo reset failed', true);
+                }
+            } catch (err) {
+                showToast('Failed to reset bingo', true);
+            }
+        }
+
+        // Regular player: load own cars
+        async function loadUserOwnCars() {
+            const list = document.getElementById('carsList');
+            const infoBar = document.getElementById('cardInfoBar');
+            list.innerHTML = '<div style="color: var(--text-muted);">Fetching your cars...</div>';
+
+            try {
+                const res = await fetch('/api/card/me');
+                const data = await res.json();
+                if (!data.success) {
+                    infoBar.textContent = 'Card details unavailable.';
+                    list.innerHTML = '<div style="color: var(--danger);">Failed to retrieve card cars.</div>';
+                    return;
+                }
+
+                infoBar.textContent = `Card: ${data.user.chipId} | IP: ${data.user.ipAddress || 'None'} | Total Cars: ${data.user.cars.length}`;
+                renderCars(data.user.cars);
+            } catch (err) {
+                list.innerHTML = '<div style="color: var(--danger);">Network error while loading cars.</div>';
+            }
+        }
+
+        // Admin: lookup card
+        async function lookupCardByAdmin() {
+            const chipId = document.getElementById('targetChipId').value.trim();
+            const accessCode = document.getElementById('targetAccessCode').value.trim();
+
+            if (!chipId || !accessCode) {
+                showToast('Please enter both Chip ID and Access Code to search.', true);
+                return;
+            }
+
+            const list = document.getElementById('carsList');
+            const infoBar = document.getElementById('cardInfoBar');
+            list.innerHTML = '<div style="color: var(--text-muted);">Searching card in database...</div>';
+
+            try {
+                const res = await fetch('/api/card/lookup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chipId, accessCode })
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    infoBar.textContent = 'No matching card.';
+                    list.innerHTML = `<div style="color: var(--danger);">${data.error || 'Card not found.'}</div>`;
+                    return;
+                }
+
+                infoBar.textContent = `Inspecting Card: ${data.user.chipId} | IP: ${data.user.ipAddress || 'None'} | Total Cars: ${data.user.cars.length}`;
+                renderCars(data.user.cars);
+            } catch (err) {
+                list.innerHTML = '<div style="color: var(--danger);">Failed to load card data.</div>';
+            }
+        }
+
+        // Admin: load all users table (with ban/unban controls, IP tracking, and alt detection)
+        let allUsersData = [];
+        let bannedIpSet = new Set();
+        let currentUserFilter = 'all';
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadAllUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" style="color: var(--text-muted);">Fetching cards...</td></tr>';
+
+            try {
+                const res = await fetch('/api/admin/users');
+                const data = await res.json();
+                if (!data.success || !data.users) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="color: var(--danger);">Failed to load users.</td></tr>';
+                    return;
+                }
+
+                allUsersData = data.users;
+                bannedIpSet = new Set(data.bannedIps || []);
+                allUsersData.forEach(u => {
+                    if (u.userBanned) {
+                        if (u.ipAddress) bannedIpSet.add(u.ipAddress);
+                        if (Array.isArray(u.ipHistory)) {
+                            u.ipHistory.forEach(ip => { if (ip) bannedIpSet.add(ip); });
+                        }
+                    }
+                });
+
+                updateUserFilterCounts();
+                renderUsersTable();
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="6" style="color: var(--danger);">Network error.</td></tr>';
+            }
+        }
+
+        function getUserBannedMatch(u) {
+            if (u.ipAddress && bannedIpSet.has(u.ipAddress)) return u.ipAddress;
+            if (Array.isArray(u.ipHistory)) {
+                for (const ip of u.ipHistory) {
+                    if (ip && bannedIpSet.has(ip)) return ip;
+                }
+            }
+            return null;
+        }
+
+        function isUserAlt(u) {
+            return !u.userBanned && Boolean(getUserBannedMatch(u));
+        }
+
+        function updateUserFilterCounts() {
+            const total = allUsersData.length;
+            const active = allUsersData.filter(u => !u.userBanned).length;
+            const banned = allUsersData.filter(u => u.userBanned).length;
+            const alts = allUsersData.filter(u => isUserAlt(u)).length;
+
+            const elTotal = document.getElementById('countAll');
+            const elActive = document.getElementById('countActive');
+            const elBanned = document.getElementById('countBanned');
+            const elAlts = document.getElementById('countAlts');
+            const btnAlts = document.getElementById('btnFilterAlts');
+
+            if (elTotal) elTotal.textContent = total;
+            if (elActive) elActive.textContent = active;
+            if (elBanned) elBanned.textContent = banned;
+            if (elAlts) elAlts.textContent = alts;
+
+            if (btnAlts) {
+                if (alts > 0) {
+                    btnAlts.style.borderColor = '#f59e0b';
+                    btnAlts.style.boxShadow = '0 0 10px rgba(245, 158, 11, 0.4)';
+                } else {
+                    btnAlts.style.boxShadow = 'none';
+                }
+            }
+        }
+
+        function setUserFilter(filter) {
+            currentUserFilter = filter;
+            document.querySelectorAll('.user-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            renderUsersTable();
+        }
+
+        function filterUsersTable() {
+            renderUsersTable();
+        }
+
+        function quickFilterIp(ip) {
+            const input = document.getElementById('userSearchInput');
+            if (input) {
+                input.value = ip;
+            }
+            setUserFilter('all');
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            if (!tbody) return;
+
+            const searchQuery = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
+
+            // Count occurrences of each IP (current or historical) across all cards
+            const ipCountMap = {};
+            allUsersData.forEach(u => {
+                const uniqueIps = new Set();
+                if (u.ipAddress) uniqueIps.add(u.ipAddress);
+                if (Array.isArray(u.ipHistory)) {
+                    u.ipHistory.forEach(ip => { if (ip) uniqueIps.add(ip); });
+                }
+                uniqueIps.forEach(ip => {
+                    ipCountMap[ip] = (ipCountMap[ip] || 0) + 1;
+                });
+            });
+
+            const filtered = allUsersData.filter(u => {
+                const isBanned = Boolean(u.userBanned);
+                const isAlt = isUserAlt(u);
+
+                // Filter tabs
+                if (currentUserFilter === 'active' && isBanned) return false;
+                if (currentUserFilter === 'banned' && !isBanned) return false;
+                if (currentUserFilter === 'alts' && !isAlt) return false;
+
+                // Search query (checks Chip ID, Access Code, primary IP, historical IPs, or Car names)
+                if (searchQuery) {
+                    const matchChip = (u.chipId || '').toLowerCase().includes(searchQuery);
+                    const matchCode = (u.accessCode || '').toLowerCase().includes(searchQuery);
+                    const matchIp = (u.ipAddress || '').toLowerCase().includes(searchQuery);
+                    const matchHistory = Array.isArray(u.ipHistory) && u.ipHistory.some(ip => (ip || '').toLowerCase().includes(searchQuery));
+                    const matchCars = (u.cars || []).some(c => (c.name || '').toLowerCase().includes(searchQuery));
+                    if (!matchChip && !matchCode && !matchIp && !matchHistory && !matchCars) return false;
+                }
+
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="color: var(--text-muted); text-align: center; padding: 2rem;">No matching cards found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filtered.forEach(u => {
+                const tr = document.createElement('tr');
+                const carNames = (u.cars || []).map(c => c.name).join(', ') || 'No cars';
+                const isBanned = Boolean(u.userBanned);
+                const matchedBannedIp = getUserBannedMatch(u);
+                const isAlt = !isBanned && Boolean(matchedBannedIp);
+
+                const allUserIps = Array.from(new Set([
+                    ...(u.ipAddress ? [u.ipAddress] : []),
+                    ...(Array.isArray(u.ipHistory) ? u.ipHistory : [])
+                ])).filter(Boolean);
+
+                const hasIp = allUserIps.length > 0;
+                const primaryIp = u.ipAddress || (allUserIps.length > 0 ? allUserIps[0] : null);
+                const sharedCount = primaryIp ? (ipCountMap[primaryIp] || 0) : 0;
+
+                const banBadge = isBanned 
+                    ? '<span style="padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); font-weight: 700;">BANNED</span>'
+                    : '<span style="padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700;">ACTIVE</span>';
+
+                let ipDisplayHtml = '';
+                if (hasIp) {
+                    const primaryEscaped = escapeHtml(primaryIp);
+                    const isRadmin = primaryIp && primaryIp.startsWith('26.');
+                    const radminBadge = isRadmin ? '<span style="font-size: 0.68rem; padding: 1px 5px; border-radius: 3px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.3);">Radmin</span>' : '';
+                    
+                    const sharedPill = sharedCount > 1 
+                        ? `<span style="font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--text-muted); font-weight: 500;" title="${sharedCount} cards share this IP">${sharedCount} cards</span>`
+                        : '';
+
+                    let historyHtml = '';
+                    if (allUserIps.length > 1) {
+                        const historyPills = allUserIps.map(ip => {
+                            const esc = escapeHtml(ip);
+                            const isRad = ip.startsWith('26.');
+                            const isBanMatch = bannedIpSet.has(ip);
+                            const style = isBanMatch
+                                ? 'color: #fbbf24; font-weight: 700; text-decoration: underline;'
+                                : 'color: #94a3b8; text-decoration: underline;';
+                            const radLabel = isRad ? ' <span style="font-size: 0.65rem; color: #38bdf8;">(Radmin)</span>' : '';
+                            return `<span class="ip-link" onclick="quickFilterIp('${esc}')" style="${style}">${esc}</span>${radLabel}`;
+                        }).join('<span style="color: rgba(255,255,255,0.2); margin: 0 3px;">&bull;</span>');
+
+                        historyHtml = `
+                            <div style="margin-top: 4px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.4;">
+                                <span style="font-weight: 600; color: #cbd5e1;">All Known IPs (${allUserIps.length}):</span><br/>
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; margin-top: 2px;">${historyPills}</div>
+                            </div>
+                        `;
+                    }
+
+                    const altBadge = isAlt 
+                        ? `<span style="display: inline-block; margin-top: 4px; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); font-weight: 700;" title="Matched banned IP: ${escapeHtml(matchedBannedIp)}">⚠️ MATCHES BANNED IP (${escapeHtml(matchedBannedIp)})</span>`
+                        : '';
+
+                    ipDisplayHtml = `
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                <span class="ip-link" onclick="quickFilterIp('${primaryEscaped}')" title="Click to filter by ${primaryEscaped}">${primaryEscaped}</span>
+                                ${radminBadge}
+                                ${sharedPill}
+                            </div>
+                            ${historyHtml}
+                            ${altBadge}
+                        </div>
+                    `;
+                } else {
+                    ipDisplayHtml = `<span style="color: var(--text-muted); font-size: 0.78rem;">No IP recorded</span>`;
+                }
+
+                const banBtnText = isBanned ? 'UNBAN' : 'BAN';
+                const banBtnClass = isBanned ? 'btn-success' : 'btn-danger';
+
+                let ipBanBtn = '';
+                if (hasIp) {
+                    const primaryEscaped = escapeHtml(primaryIp);
+                    ipBanBtn = `
+                        <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.35rem 0.6rem;" onclick="toggleIpBan('${primaryEscaped}', ${!isBanned})" title="${isBanned ? 'Unban all cards sharing IP ' + primaryEscaped : 'Ban all cards sharing IP ' + primaryEscaped}">
+                            ${isBanned ? 'UNBAN IP' : 'BAN IP'}
+                        </button>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td style="font-family: monospace; color: #38bdf8;">${escapeHtml(u.chipId)}</td>
+                    <td style="font-family: monospace; color: #94a3b8;">${escapeHtml(u.accessCode)}</td>
+                    <td>${ipDisplayHtml}</td>
+                    <td>${u.cars.length} cars <span style="color: var(--text-muted); font-size: 0.78rem;">(${escapeHtml(carNames)})</span></td>
+                    <td>
+                        ${banBadge}
+                        ${isAlt ? '<div style="font-size: 0.72rem; color: #fbbf24; font-weight: 600; margin-top: 3px;">Suspected Alt</div>' : ''}
+                    </td>
+                    <td style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                        <button class="btn btn-secondary btn-sm" onclick="selectCardForEdit('${escapeHtml(u.chipId)}', '${escapeHtml(u.accessCode)}')">
+                            INSPECT
+                        </button>
+                        <button class="btn ${banBtnClass} btn-sm" onclick="toggleUserBan(${u.id}, ${!isBanned})">
+                            ${banBtnText}
+                        </button>
+                        ${ipBanBtn}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function toggleUserBan(userId, banned) {
+            try {
+                const res = await fetch('/api/admin/user/toggle-ban', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, banned })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(banned ? 'User card BANNED from server.' : 'User card UNBANNED.');
+                    loadAllUsers();
+                } else {
+                    showToast(data.error || 'Failed to update ban status', true);
+                }
+            } catch (err) {
+                showToast('Network error while toggling ban', true);
+            }
+        }
+
+        async function toggleIpBan(ipAddress, banned) {
+            const actionText = banned ? 'BAN ALL accounts' : 'UNBAN ALL accounts';
+            if (!confirm(`Are you sure you want to ${actionText} associated with IP: ${ipAddress}?`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/admin/user/toggle-ban-by-ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ipAddress, banned })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`${banned ? 'Banned' : 'Unbanned'} ${data.count} card(s) on IP ${ipAddress}.`);
+                    loadAllUsers();
+                } else {
+                    showToast(data.error || 'Failed to update IP ban status', true);
+                }
+            } catch (err) {
+                showToast('Network error while toggling IP ban', true);
+            }
+        }
+
+        // --- BGM Sound System ---
+        let currentBgmIndex = 1;
+        const bgmTracks = [
+            { src: '/bgm1.mp3', title: 'Track 1: Happy Moment (Wangan Midnight Maximum Tune 6RR No vocal)' },
+            { src: '/bgm2.mp3', title: 'Track 2: Matthias' }
+        ];
+
+        function initBgm() {
+            const audio = document.getElementById('bgmAudio');
+            if (audio) {
+                audio.volume = 0.4;
+            }
+        }
+
+        function updateBgmVolume(val) {
+            const audio = document.getElementById('bgmAudio');
+            const label = document.getElementById('bgmVolumeLabel');
+            const volume = parseInt(val) / 100;
+            if (audio) {
+                audio.volume = volume;
+            }
+            if (label) {
+                label.textContent = `${val}%`;
+            }
+        }
+
+        function toggleBgmPlay() {
+            const audio = document.getElementById('bgmAudio');
+            const btn = document.getElementById('bgmToggleBtn');
+            const dot = document.getElementById('bgmPulseDot');
+
+            if (!audio) return;
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.textContent = '⏸ PAUSE BGM';
+                    btn.className = 'btn btn-danger btn-sm';
+                    if (dot) {
+                        dot.style.background = '#ec4899';
+                        dot.style.boxShadow = '0 0 12px #ec4899';
+                    }
+                    showToast('BGM Playing 🎶');
+                }).catch(err => {
+                    showToast('Click anywhere on the page first to allow audio playback', true);
+                });
+            } else {
+                audio.pause();
+                btn.textContent = '▶ PLAY BGM';
+                btn.className = 'btn btn-primary btn-sm';
+                if (dot) {
+                    dot.style.background = '#64748b';
+                    dot.style.boxShadow = 'none';
+                }
+                showToast('BGM Paused');
+            }
+        }
+
+        function switchBgmTrack() {
+            const audio = document.getElementById('bgmAudio');
+            const trackLabel = document.getElementById('bgmTrackLabel');
+            const btn = document.getElementById('bgmToggleBtn');
+            const dot = document.getElementById('bgmPulseDot');
+
+            currentBgmIndex = currentBgmIndex === 1 ? 2 : 1;
+            const track = bgmTracks[currentBgmIndex - 1];
+
+            audio.src = track.src;
+            trackLabel.textContent = track.title;
+
+            audio.play().then(() => {
+                btn.textContent = '⏸ PAUSE BGM';
+                btn.className = 'btn btn-danger btn-sm';
+                if (dot) {
+                    dot.style.background = '#ec4899';
+                    dot.style.boxShadow = '0 0 12px #ec4899';
+                }
+                showToast(`Switched to ${track.title} 🎵`);
+            }).catch(() => {});
+        }
+
+        async function selectCardForEdit(chipId, accessCode) {
+            document.getElementById('targetChipId').value = chipId;
+            document.getElementById('targetAccessCode').value = accessCode;
+            await lookupCardByAdmin();
+            setTimeout(() => {
+                document.getElementById('carsList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        function refreshCurrentView() {
+            if (currentUser?.role === 'admin') {
+                lookupCardByAdmin();
+            } else {
+                loadUserOwnCars();
+            }
+        }
+
+        const carCustomizationFields = [
+            { key: 'neon', label: 'Neon', icon: '💡', color: '#f43f5e' },
+            { key: 'trunk', label: 'Trunk', icon: '🧳', color: '#8b5cf6' },
+            { key: 'plate', label: 'Plate', icon: '🏷️', color: '#3b82f6' },
+            { key: 'plateColor', label: 'Plate Color', icon: '🎨', color: '#eab308' },
+            { key: 'plateNumber', label: 'Plate Number', icon: '🔢', color: '#06b6d4' },
+            { key: 'customFrame', label: 'Custom Frame', icon: '🖼️', color: '#ec4899' },
+            { key: 'customColor', label: 'Custom Color', icon: '🎨', color: '#0ea5e9' },
+            { key: 'defaultColor', label: 'Default Color', icon: '🌈', color: '#14b8a6' },
+            { key: 'wheel', label: 'Wheel / Rim', icon: '🛞', color: '#64748b' },
+            { key: 'wheelColor', label: 'Wheel Color', icon: '🎨', color: '#a855f7' },
+            { key: 'aero', label: 'Aero', icon: '🏎️', color: '#22c55e' },
+            { key: 'bonnet', label: 'Bonnet', icon: '🔧', color: '#f97316' },
+            { key: 'wing', label: 'Wing', icon: '🪽', color: '#d946ef' }
+        ];
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function renderCars(cars) {
+            const list = document.getElementById('carsList');
+            if (!cars || cars.length === 0) {
+                list.innerHTML = '<div style="color: var(--text-muted);">No cars found on this card.</div>';
+                return;
+            }
+
+            list.innerHTML = '';
+            const isAdmin = currentUser?.role === 'admin';
+            cars.forEach(car => {
+                const carDiv = document.createElement('div');
+                carDiv.className = 'car-item';
+                const customizationCards = carCustomizationFields.map(field => `
+                    <div class="customization-card">
+                        <label for="${field.key}_${car.carId}">
+                            <span class="customization-label-icon">${field.icon}</span>
+                            ${field.label}
+                            <span class="customization-id-range">ID</span>
+                        </label>
+                        <input type="number" min="0" step="1"
+                            id="${field.key}_${car.carId}"
+                            value="${Number.isInteger(Number(car[field.key])) ? Number(car[field.key]) : 0}"
+                            inputmode="numeric" aria-label="${field.label} ID">
+                        <div class="customization-card-footer" style="background:${field.color}">
+                            ${field.label}
+                        </div>
+                    </div>`).join('');
+
+                carDiv.innerHTML = `
+                    <div class="car-header">
+                        <div>
+                            <div class="car-name-title">${escapeHtml(car.name)} <span style="font-size: 0.8rem; color: var(--text-muted);">(Car ID: ${car.carId})</span></div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(car.title || 'Wangan Beginner')}</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm save-car-button" onclick="saveCar(${car.carId})">SAVE CHANGES</button>
+                    </div>
+                    <div class="car-basic-fields">
+                        <div>
+                            <label class="form-label" for="name_${car.carId}">Car Name${isAdmin ? '' : ' 🔒'}</label>
+                            ${isAdmin
+                                ? `<input type="text" id="name_${car.carId}" class="input-control" value="${escapeHtml(car.name)}">`
+                                : `<div id="name_${car.carId}" class="readonly-text">${escapeHtml(car.name)}</div>`}
+                        </div>
+                        <div>
+                            <label class="form-label" for="title_${car.carId}">Title${isAdmin ? '' : ' 🔒'}</label>
+                            ${isAdmin
+                                ? `<input type="text" id="title_${car.carId}" class="input-control" value="${escapeHtml(car.title || '')}">`
+                                : `<div id="title_${car.carId}" class="readonly-text">${escapeHtml(car.title || '')}</div>`}
+                        </div>
+                        <div>
+                            <label class="form-label" for="level_${car.carId}">Level / Grade</label>
+                            <input type="number" min="0" step="1" inputmode="numeric" id="level_${car.carId}" class="input-control" value="${Number(car.level) || 0}">
+                        </div>
+                        <div>
+                            <label class="form-label" for="odometer_${car.carId}">Odometer (KM)</label>
+                            <input type="number" min="0" step="1" inputmode="numeric" id="odometer_${car.carId}" class="input-control" value="${Number(car.odometer) || 0}">
+                        </div>
+                    </div>
+                    <div class="customization-section-heading">
+                        <div>
+                            <h3>CAR CUSTOMIZATION</h3>
+                            <p>Set each part using its numeric ID.</p>
+                        </div>
+                        <span class="customization-count">13 OPTIONS</span>
+                    </div>
+                    <div class="customization-grid">${customizationCards}</div>
+                `;
+                list.appendChild(carDiv);
+            });
+        }
+
+        async function saveCar(carId) {
+            const isAdmin = currentUser?.role === 'admin';
+            const level = Number(document.getElementById(`level_${carId}`).value);
+            const odometer = Number(document.getElementById(`odometer_${carId}`).value);
+            const payload = { carId, level, odometer };
+
+            // Only admins can change the car name and title (players see plain text)
+            let name = document.getElementById(`name_${carId}`).textContent.trim();
+            if (isAdmin) {
+                name = document.getElementById(`name_${carId}`).value.trim();
+                payload.name = name;
+                payload.title = document.getElementById(`title_${carId}`).value.trim();
+            }
+
+            for (const field of carCustomizationFields) {
+                const input = document.getElementById(`${field.key}_${carId}`);
+                const value = Number(input.value);
+                if (!Number.isInteger(value) || value < 0) {
+                    input.focus();
+                    showToast(`${field.label} must be a whole number of 0 or greater.`, true);
+                    return;
+                }
+                payload[field.key] = value;
+            }
+
+            if (!Number.isInteger(level) || level < 0 || !Number.isInteger(odometer) || odometer < 0) {
+                showToast('Level and odometer must be whole numbers of 0 or greater.', true);
+                return;
+            }
+
+            const saveButton = document.querySelector(`.car-item button[onclick="saveCar(${carId})"]`);
+            if (saveButton) {
+                saveButton.disabled = true;
+                saveButton.textContent = 'SAVING...';
+            }
+
+            try {
+                const res = await fetch('/api/car/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast(`Car "${name}" updated successfully!`);
+                } else {
+                    showToast(data.error || 'Update failed', true);
+                }
+            } catch (e) {
+                showToast('Failed to save car changes', true);
+            } finally {
+                if (saveButton) {
+                    saveButton.disabled = false;
+                    saveButton.textContent = 'SAVE CHANGES';
+                }
+            }
+        }
+
+        // Server status badges update every 3 seconds; the log box only every 15 seconds
+        setInterval(() => refreshServerStatus(false), 3000);
+        setInterval(() => refreshServerStatus(true), 15000);
+
+        // Poll online user count every 20 seconds
+        async function refreshOnlineCount() {
+            try {
+                const res = await fetch('/api/online-count');
+                if (!res.ok) return;
+                const data = await res.json();
+                const count = data.online ?? 0;
+                document.getElementById('onlineCountText').textContent = `${count} online`;
+                document.getElementById('onlineCountBadge').style.display = 'flex';
+            } catch (e) { /* ignore if logged out */ }
+        }
+        setInterval(refreshOnlineCount, 20000);
+
+        checkAuth();
+        initBgm();
+    </script>
+</body>
+</html>

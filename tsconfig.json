@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "sourceMap": true,
+    "outDir": "dist",
+    "strict": true,
+    "rootDir": "src",
+    "lib": ["esnext"],
+    "esModuleInterop": true,
+    "allowJs": false,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["src/wmmt/**/*", "dist", "node_modules"]
+}

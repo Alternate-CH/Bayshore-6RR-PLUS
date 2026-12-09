@@ -1,0 +1,1 @@
+Place file ghost.ts go to src\modules

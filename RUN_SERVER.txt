@@ -1,0 +1,23 @@
+Bayshore 6RR Server: Run Instructions
+
+Prerequisites
+- Install Node.js, Yarn, and the required database service.
+- Configure the database and other settings in .env and config.json.
+- Install dependencies with: yarn install
+
+Start the server
+1. Build the TypeScript files (needed after setup or source changes):
+   yarn build
+
+2. Start the web panel. It automatically starts Start_Server_Fix.js,
+   the same supervisor used by start.bat. That supervisor runs `node dist`
+   and restarts the game server if it exits:
+   Terminal 1: node dist/web.js
+
+3. Optional helper processes (each in its own terminal):
+   Status monitor: node monitor.js
+   Database browser: yarn prisma studio
+
+Keep the web panel running so its server supervisor stays alive. Prisma
+Studio is only for database administration; it is not required for gameplay.
+Stop a process with Ctrl+C in its terminal.

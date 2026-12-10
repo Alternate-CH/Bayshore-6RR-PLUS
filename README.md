@@ -3,8 +3,8 @@ Risk on your own from any further legal consult / cease & official game distribu
 
 > **Note:** Since it's a private project at the moment, you're not allowed to leak, share, publish, making / provide any profit towards any services and usage for commercial purposes. Where implementing this specific repository source code being made into your own build, other than for own personal & private testing use is a discourage & dishonoured act. Any violation of the stated reasons will lead to responsibility from the actions made within our community and banned from any of future projects. This bayshore is heavily modified by ALTERNATE_2010 to be able to support web. 
 
-# Bayshore 6RR+ Wangan Midnight Maximum Tune 6RR+ server reimplementation written in TypeScript
-This repo is based on the original repo [Thanks for your effort dev team :) ]([ProjectAsakura/Bayshore](https://github.com/ProjectAsakura/Bayshore)).
+# Bayshore 6RR+ Wangan Midnight Maximum Tune 6RR+ server reimplementation written in TypeScript. Html for the control panel website.
+This repo is based on the original repo [Project Asakura's bayshore.]([ProjectAsakura/Bayshore](https://github.com/ProjectAsakura/Bayshore)). Thanks for your effort dev team :) I hope you're doing well now.
 
 ## What is working
 * Same like 6, 6R, 6RR - VSORG [Expedition] (some of them maybe... expedition saving works) from 6R

@@ -1,7 +1,7 @@
 ### THIS PROJECT IS CURRENTLY FOR PRIVATE USE. THIS IS NOT FOR COMMERCIAL USAGE.
-Risk on your own from any further legal consult / cease & official game distributor when hosting a W6P server for "n-0" game under international, and "n-1" for JPN. **DO NOT MESSAGE ME, REPO CONTRIBUTOR OR ANYONE HERE FOR SUPPORT**
+Risk on your own from any further legal consult / cease & official game distributor when hosting a W6P server for "n-0" game under international, and "n-1" for JPN. If you get sued, **IT IS NOT OUR FAULT AND SO WE WILL NOT BE HELD LIABLE**. AT**YOUR** OWN **RISK**. **DO NOT MESSAGE ME, REPO CONTRIBUTOR OR ANYONE HERE FOR SUPPORT** 
 
-> **Note:** Since it's a private project at the moment, you're not allowed to leak, share, publish, making / provide any profit towards any services and usage for commercial purposes. Where implementing this specific repository source code being made into your own build, other than for own personal & private testing use is a discourage & dishonoured act. Any violation of the stated reasons will lead to responsibility from the actions made within our community and banned from any of future projects. This bayshore is heavily modified by ALTERNATE_2010 to be able to support web. 
+> **Note:** Since it's a private project at the moment, you're not allowed to leak, share, publish, making / provide any profit towards any services and usage for commercial purposes. Where implementing this specific repository source code being made into your own build, other than for own personal & private testing use is a discourage & dishonoured act. Any violation of the stated reasons will lead to responsibility from the actions made within our community and banned from any of future projects. This Bayshore is heavily modified and rewritten by ALTERNATE_2010 to be able to support control panel at localhost:3000. 
 
 # Bayshore 6RR+ Wangan Midnight Maximum Tune 6RR+ server reimplementation written in TypeScript. Html for the control panel website.
 This repo is based on the original repo [Project Asakura's bayshore.]([ProjectAsakura/Bayshore](https://github.com/ProjectAsakura/Bayshore)). Thanks for your effort dev team :) I hope you're doing well now.
@@ -30,7 +30,7 @@ This software is part of [Project Asakura](https://github.com/ProjectAsakura). I
 * **[derole](https://derole.co.uk):** Code, technical help, OpenBanapass.
 * **[The Wangan Midnight Emulation Discord server](https://discord.gg/r3nbd4x):** Helping me out on a bunch of stuff.
 
-If you're considering donating to **ME** who made this compatible to 6RR+, contact me on discord `@alternate_2010`. This won't get you anything other than my gratitude, the entire project is and will always remain available to everyone for free. By doing this I'll help you on any technical difficulties for free!
+If you're considering donating to me who made this compatible to 6RR+ with an extra of control panel, contact me on discord `@alternate_2010`. This won't get you anything other than my gratitude, the entire project is and will always remain available to everyone for free. Open source **FOREVER**
 
 ## On TeknoParrot
 The TeknoParrot team (TeknoGods) are **not authorised** to use **any part** of this project. **Do not integrate any portion of Bayshore into TeknoParrot.**
